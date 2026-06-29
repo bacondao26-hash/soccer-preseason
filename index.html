@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Week Pre-Season Program | Performance Bacon S&C</title>
+  <meta name="description" content="Free 4-week soccer pre-season strength & conditioning program. Full weight room, beginner-friendly, all positions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F6F5F1; --surface: #FFFFFF; --raised: #EEECEA;
+      --border: #DDDBD2; --border2: #C2BFB4;
+      --ink: #111110; --muted: #6A6960; --faint: #AEADA5;
+      --accent: #1B5C34; --accent-d: rgba(27,92,52,.08); --accent-h: #144D2A;
+      --gold: #8A6B0A; --gold-bg: rgba(138,107,10,.09);
+      --r: 10px; --rl: 16px;
+    }
+    html { font-size: 16px; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 620px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* TOP BAR */
+    .top-bar { background: var(--accent); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .top-bar-brand { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+    .top-bar-tag { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+
+    /* HERO */
+    .hero { padding: 40px 20px 32px; max-width: 620px; margin: 0 auto; }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .hero-title { font-size: clamp(32px, 8vw, 48px); font-weight: 900; letter-spacing: -.04em; line-height: .95; margin-bottom: 14px; }
+    .hero-title em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--raised); color: var(--muted); border: 1px solid var(--border); }
+    .chip-green { background: var(--accent-d); color: var(--accent); border-color: rgba(27,92,52,.2); }
+
+    /* SECTIONS */
+    .section { padding: 28px 0; border-top: 1px solid var(--border); }
+    .section:first-child { border-top: none; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .section-title { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
+    .section-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .section-body + .section-body { margin-top: 8px; }
+
+    /* PHASE HEADER */
+    .phase-block { background: var(--ink); color: #fff; border-radius: var(--rl); padding: 20px 22px; margin: 32px 0 20px; }
+    .phase-num { font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 4px; }
+    .phase-name { font-size: 20px; font-weight: 900; letter-spacing: -.03em; }
+    .phase-weeks { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 3px; }
+    .phase-goal { font-size: 13px; color: rgba(255,255,255,.75); margin-top: 10px; line-height: 1.6; border-top: 1px solid rgba(255,255,255,.12); padding-top: 10px; }
+
+    /* DAY CARD */
+    .day-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--rl); margin-bottom: 12px; overflow: hidden; }
+    .day-header { padding: 16px 18px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .day-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .day-name { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .day-focus { font-size: 12px; font-weight: 700; background: var(--accent-d); color: var(--accent); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+
+    /* BLOCK LABEL */
+    .block-label { padding: 10px 18px 4px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+
+    /* EXERCISE ROW */
+    .ex-row { display: flex; align-items: flex-start; gap: 12px; padding: 13px 18px; border-top: 1px solid var(--border); }
+    .ex-row:first-of-type { border-top: none; }
+    .ex-num { width: 22px; height: 22px; border-radius: 50%; background: var(--raised); border: 1px solid var(--border2); font-size: 11px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .ex-body { flex: 1; min-width: 0; }
+    .ex-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .ex-note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .ex-params { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+    .param { font-size: 12px; font-weight: 700; background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; color: var(--muted); white-space: nowrap; }
+    .param-main { background: var(--accent-d); color: var(--accent); border-color: rgba(27,92,52,.2); }
+
+    /* CONDITIONING BLOCK */
+    .cond-block { margin: 0 18px 18px; background: var(--raised); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+    .cond-label { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .cond-row { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; gap: 8px; align-items: baseline; }
+    .cond-detail { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* WARM-UP TABLE */
+    .wu-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .wu-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+    .wu-table td:first-child { font-weight: 600; color: var(--ink); width: 40%; }
+    .wu-table td:last-child { color: var(--muted); }
+    .wu-table tr:last-child td { border-bottom: none; }
+
+    /* RULES */
+    .rules-list { list-style: none; padding: 0; }
+    .rules-list li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
+    .rules-list li:first-child { border-top: none; }
+    .rule-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .rule-text { color: var(--muted); }
+    .rule-text strong { color: var(--ink); }
+
+    /* PROGRESS TABLE */
+    .prog-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    .prog-table th { text-align: left; padding: 9px 12px; background: var(--raised); border-bottom: 2px solid var(--border2); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .prog-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .prog-table tr:last-child td { border-bottom: none; }
+    .prog-table tr:nth-child(even) td { background: var(--bg); }
+    .prog-table td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .prog-table td + td { color: var(--muted); }
+
+    /* CTA */
+    .cta-block { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--rl); padding: 28px 24px; text-align: center; margin-top: 32px; }
+    .cta-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 14px; }
+    .cta-title { font-size: 22px; font-weight: 900; letter-spacing: -.03em; margin-bottom: 10px; }
+    .cta-body { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
+    .btn { display: block; padding: 15px 24px; border-radius: var(--r); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; transition: background .15s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-h); }
+    .cta-note { margin-top: 12px; font-size: 12px; color: var(--faint); }
+
+    /* INFO BOX */
+    .info-box { background: var(--accent-d); border: 1.5px solid rgba(27,92,52,.2); border-radius: var(--r); padding: 16px; margin-top: 14px; font-size: 13px; color: var(--ink); line-height: 1.65; }
+    .info-box strong { font-weight: 700; }
+
+    /* FOOTER */
+    .footer { text-align: center; font-size: 11px; color: var(--faint); padding: 32px 20px; line-height: 2; }
+
+    @media print {
+      .top-bar, .cta-block, .footer { display: none; }
+      body { background: white; }
+      .day-card { break-inside: avoid; border: 1px solid #ccc; }
+      .phase-block { background: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-brand">Performance Bacon S&C</div>
+  <div class="top-bar-tag">Free Pre-Season Program</div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">4-Week Soccer Program</div>
+  <h1 class="hero-title">Pre-Season<br><em>Training Block</em></h1>
+  <p class="hero-sub">Build the physical foundation you need to hit the first week of preseason better than everyone else in the gym.</p>
+  <div class="chips">
+    <div class="chip chip-green">4 Weeks</div>
+    <div class="chip chip-green">3 Days / Week</div>
+    <div class="chip">Full Weight Room</div>
+    <div class="chip">All Positions</div>
+    <div class="chip">Beginner–Intermediate</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HOW TO USE -->
+  <div class="section">
+    <div class="section-label">Before You Start</div>
+    <div class="section-title">How to use this program</div>
+    <div class="section-body">Three training days per week. Space them so you have at least one rest day between sessions — Monday / Wednesday / Friday is ideal, but any three non-consecutive days work.</div>
+    <div class="section-body">Every session starts with the dynamic warm-up below. Every session ends with 5 minutes of light mobility or walking. That's not optional — the warm-up and cool-down are part of the program.</div>
+    <div class="info-box"><strong>Weeks 1–2 are Foundation.</strong> The goal is learning the movements correctly and building tolerance to training stress. Do not go too heavy too soon — the RPE guidelines exist for a reason. An athlete who trains at RPE 7 for two weeks comes back stronger in week 3. An athlete who maxes out in week 1 gets hurt in week 2.<br><br><strong>Weeks 3–4 are Development.</strong> Now you add intensity. If you built the right base in phase 1, you will handle phase 2 better than you expect.</div>
+  </div>
+
+  <!-- EQUIPMENT -->
+  <div class="section">
+    <div class="section-label">What You Need</div>
+    <div class="section-title">Equipment list</div>
+    <ul class="rules-list">
+      <li><span class="rule-icon">🏋️</span><span class="rule-text"><strong>Barbell + rack</strong> — for back squat and trap bar deadlift in Phase 2. A trap bar is preferred but not required.</span></li>
+      <li><span class="rule-icon">🔩</span><span class="rule-text"><strong>Dumbbells</strong> — used every session for lunges, RDLs, rows, bench, hip thrusts.</span></li>
+      <li><span class="rule-icon">📦</span><span class="rule-text"><strong>Plyo box or stable bench</strong> — for box jumps and rear-foot elevated split squats.</span></li>
+      <li><span class="rule-icon">⚽</span><span class="rule-text"><strong>Medicine ball (4–6 kg)</strong> — for throws in Phase 2 Day 2. Sub with a light DB if unavailable.</span></li>
+      <li><span class="rule-icon">🔴</span><span class="rule-text"><strong>Resistance band</strong> — for clamshells and lateral walks. Any light resistance band works.</span></li>
+    </ul>
+  </div>
+
+  <!-- WARM-UP -->
+  <div class="section" id="warmup">
+    <div class="section-label">Every Session</div>
+    <div class="section-title">Dynamic warm-up (10 min)</div>
+    <div class="section-body">Run through this before every session, in order. Do not skip it. It takes 10 minutes and reduces your injury risk meaningfully.</div>
+    <table class="wu-table" style="margin-top:14px">
+      <tr><td>Jog / skip</td><td>2 min light movement to raise body temp</td></tr>
+      <tr><td>Leg swing (front/back)</td><td>10 each side, controlled — hip mobility</td></tr>
+      <tr><td>Leg swing (side/side)</td><td>10 each side, hip abductor activation</td></tr>
+      <tr><td>Walking hip flexor stretch</td><td>10 steps — long stride, drop hip toward floor</td></tr>
+      <tr><td>Ankle circles</td><td>10 each direction, each ankle</td></tr>
+      <tr><td>Bodyweight squat</td><td>10 reps, slow and controlled — feel each position</td></tr>
+      <tr><td>Hip hinge (bodyweight RDL)</td><td>10 reps — feel hamstrings load, back flat</td></tr>
+      <tr><td>Lateral band walk</td><td>10 steps each direction with resistance band</td></tr>
+      <tr><td>Arm circles + shoulder rotations</td><td>10 each direction</td></tr>
+      <tr><td>High knees + butt kicks</td><td>20 yards each, building pace</td></tr>
+    </table>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block" id="phase1">
+    <div class="phase-num">Phase 1</div>
+    <div class="phase-name">Foundation</div>
+    <div class="phase-weeks">Weeks 1 &amp; 2</div>
+    <div class="phase-goal"><strong>Goal:</strong> Build your strength base, learn the patterns, and prepare your connective tissue for the work coming in Phase 2. Keep the weights moderate — perfect movement quality now means higher ceilings later.</div>
+  </div>
+
+  <!-- PHASE 1 — DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Phase 1 · Days 1 &amp; 4</div>
+        <div class="day-name">Day 1 — Strength Lower</div>
+      </div>
+      <div class="day-focus">~55 min</div>
+    </div>
+
+    <div class="block-label">Strength Block</div>
+
+    <div class="ex-row">
+      <div class="ex-num">1</div>
+      <div class="ex-body">
+        <div class="ex-name">Goblet Squat</div>
+        <div class="ex-note">Hold one dumbbell vertically at your chest. Feet shoulder-width, toes slightly out. Squat to parallel — chest up, knees push out over toes.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10</div>
+          <div class="param">RPE 6</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">2</div>
+      <div class="ex-body">
+        <div class="ex-name">Romanian Deadlift (DB)</div>
+        <div class="ex-note">Hip hinge — push hips back, slight knee bend, DBs close to legs. Lower until you feel hamstring tension (usually mid-shin). Drive hips forward to stand.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10</div>
+          <div class="param">RPE 6</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">3</div>
+      <div class="ex-body">
+        <div class="ex-name">DB Walking Lunge</div>
+        <div class="ex-note">Take a long step forward. Drop back knee toward the floor — front shin stays vertical. Drive front heel to stand and step through. Alternate legs.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10 each</div>
+          <div class="param">RPE 6</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">4</div>
+      <div class="ex-body">
+        <div class="ex-name">DB Hip Thrust</div>
+        <div class="ex-note">Shoulder blades on bench, DB on hip crease. Feet flat, knees bent ~90°. Drive hips up until body is in a straight line. Squeeze glutes hard at top. Lower controlled.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 12</div>
+          <div class="param">RPE 6</div>
+          <div class="param">Rest 75s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Core Block</div>
+
+    <div class="ex-row">
+      <div class="ex-num">5</div>
+      <div class="ex-body">
+        <div class="ex-name">Dead Bug</div>
+        <div class="ex-note">Flat on your back, lower back pressed to floor. Arms up, knees at 90°. Breathe out and slowly lower one arm + opposite leg. Back stays flat the whole time. Return, switch sides.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 8 each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">6</div>
+      <div class="ex-body">
+        <div class="ex-name">Side Plank</div>
+        <div class="ex-note">Elbow directly under shoulder, feet stacked or staggered. Keep hips in a straight line — no sagging. Breathe steadily.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 20s each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Prehab Circuit — 2 rounds</div>
+
+    <div class="ex-row">
+      <div class="ex-num">A</div>
+      <div class="ex-body">
+        <div class="ex-name">Copenhagen Plank (Short Lever)</div>
+        <div class="ex-note">Side plank, lower leg on floor or bench. Hold position. This targets your adductors — one of the most common soccer injury sites. Stay stiff through your whole body.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 20s each</div>
+          <div class="param">Rest 30s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">B</div>
+      <div class="ex-body">
+        <div class="ex-name">Band Clamshell</div>
+        <div class="ex-note">Lie on side, band just above knees, hips stacked at ~45° flex. Keep feet together and rotate top knee open — don't let your pelvis rock back. Hip abductor isolation.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 15 each</div>
+          <div class="param">Rest 30s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">C</div>
+      <div class="ex-body">
+        <div class="ex-name">Single-Leg Calf Raise</div>
+        <div class="ex-note">Stand on one foot on the edge of a step. Lower heel below step level, then rise all the way onto toes. Slow and controlled. Use a hand on wall for balance only.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 15 each</div>
+          <div class="param">Rest 30s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 — DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Phase 1 · Days 2 &amp; 5</div>
+        <div class="day-name">Day 2 — Power + Upper</div>
+      </div>
+      <div class="day-focus">~55 min</div>
+    </div>
+
+    <div class="block-label">Power Block — Full rest between every set</div>
+
+    <div class="ex-row">
+      <div class="ex-num">1</div>
+      <div class="ex-body">
+        <div class="ex-name">Broad Jump</div>
+        <div class="ex-note">Feet shoulder-width, load with a quick dip, swing arms back, then explode forward as far as possible. Land on both feet in an athletic position — soft knees, don't crash into the landing.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 4</div>
+          <div class="param">Full recovery 60s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">2</div>
+      <div class="ex-body">
+        <div class="ex-name">Box Jump</div>
+        <div class="ex-note">Use a box height you can land on confidently. Jump and land on box in a partial squat — do not land fully upright. Step down (don't jump down) between reps. Focus: full extension at takeoff.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 5</div>
+          <div class="param">Full recovery 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Upper Strength</div>
+
+    <div class="ex-row">
+      <div class="ex-num">3</div>
+      <div class="ex-body">
+        <div class="ex-name">DB Bench Press</div>
+        <div class="ex-note">Feet flat. Back slightly arched. Lower DBs to chest level — elbows at ~45° from body (not flared 90°). Press straight up. Control the descent.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10</div>
+          <div class="param">RPE 6</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">4</div>
+      <div class="ex-body">
+        <div class="ex-name">1-Arm DB Row</div>
+        <div class="ex-note">Knee and same-side hand on bench. Pull DB toward your hip — elbow drives back past your body. Shoulder blade retracts at top. Lower with control. No rotation in the torso.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10 each</div>
+          <div class="param">RPE 6</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">5</div>
+      <div class="ex-body">
+        <div class="ex-name">Push-Up</div>
+        <div class="ex-note">Hands slightly wider than shoulders. Body forms a straight line from head to heel throughout. Lower until chest nearly touches floor. Stop 2 reps before failure.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × max–2</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 75s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">6</div>
+      <div class="ex-body">
+        <div class="ex-name">Band Face Pull</div>
+        <div class="ex-note">Band at face height. Pull toward your forehead — external rotation of the shoulder. Elbows end up above your hands. This keeps your shoulders healthy for the season.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 15</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Core</div>
+
+    <div class="ex-row">
+      <div class="ex-num">7</div>
+      <div class="ex-body">
+        <div class="ex-name">Pallof Press</div>
+        <div class="ex-note">Stand sideways to cable or anchored band. Press straight out from chest — hold 2s — return. Your body should resist rotating toward the band. This is anti-rotation, not rotation.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10 each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 — DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Phase 1 · Days 3 &amp; 6</div>
+        <div class="day-name">Day 3 — Athletic + Prehab</div>
+      </div>
+      <div class="day-focus">~50 min</div>
+    </div>
+
+    <div class="block-label">Sprint Block — Full recovery between reps (walk back)</div>
+
+    <div class="ex-row">
+      <div class="ex-num">1</div>
+      <div class="ex-body">
+        <div class="ex-name">10-Yard Sprint</div>
+        <div class="ex-note">Standing start. Lean forward aggressively, drive your first step hard. Each rep should be 100% effort — if you're not fully recovered, wait another 30 seconds. Quality only.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 reps</div>
+          <div class="param">Walk back recovery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">2</div>
+      <div class="ex-body">
+        <div class="ex-name">20-Yard Sprint</div>
+        <div class="ex-note">Same intent. Let your stride open up after the first 10 yards. Maintain upright posture after acceleration phase — don't stay hunched. Full recovery between reps.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 reps</div>
+          <div class="param">Walk back recovery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Hamstring &amp; Groin Prehab — 2 rounds, no rush</div>
+
+    <div class="ex-row">
+      <div class="ex-num">3</div>
+      <div class="ex-body">
+        <div class="ex-name">Nordic Hamstring Curl (Assisted)</div>
+        <div class="ex-note">Kneel, partner holds your ankles (or hook feet under a fixed bar). Lower your body toward the floor as slowly as possible — aim for 3–4 seconds. Use your hands to catch yourself at the bottom. Pull back up using hands. The lowering phase is the work.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 5</div>
+          <div class="param">3–4s lowering</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">4</div>
+      <div class="ex-body">
+        <div class="ex-name">Copenhagen Plank (Short Lever)</div>
+        <div class="ex-note">Same as Day 1. Adductor work is non-negotiable for soccer athletes — groin strains are the most common non-contact soccer injury. This is your prevention insurance.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 20s each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">5</div>
+      <div class="ex-body">
+        <div class="ex-name">Lateral Band Walk</div>
+        <div class="ex-note">Band above knees. Slight squat position. Side-step keeping feet parallel — don't let the band pull your feet together. Hip abductor activation. 15 steps each direction.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 15 each way</div>
+          <div class="param">Rest 30s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Conditioning</div>
+    <div class="cond-block">
+      <div class="cond-label">Aerobic Intervals</div>
+      <div class="cond-row">6 × 100m @ 75% effort</div>
+      <div class="cond-detail">Walk back to start between each rep. Effort level: you could hold a conversation. This is building your aerobic base — not a sprint workout. Keep the pace honest and consistent across all 6 reps.</div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block" id="phase2">
+    <div class="phase-num">Phase 2</div>
+    <div class="phase-name">Development</div>
+    <div class="phase-weeks">Weeks 3 &amp; 4</div>
+    <div class="phase-goal"><strong>Goal:</strong> Increase intensity, build power output, and prepare your conditioning system for the demands of a full preseason. Same movement patterns — heavier loads, higher output, more density.</div>
+  </div>
+
+  <!-- PHASE 2 — DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Phase 2 · Days 7 &amp; 10</div>
+        <div class="day-name">Day 1 — Strength Lower</div>
+      </div>
+      <div class="day-focus">~60 min</div>
+    </div>
+
+    <div class="block-label">Strength Block</div>
+
+    <div class="ex-row">
+      <div class="ex-num">1</div>
+      <div class="ex-body">
+        <div class="ex-name">Back Squat or Trap Bar Deadlift</div>
+        <div class="ex-note">Your choice — whichever you have access to and are more confident with. Pick one and stay with it both weeks. Go heavier than Phase 1 — this should feel challenging.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 × 6</div>
+          <div class="param">RPE 8</div>
+          <div class="param">Rest 2 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">2</div>
+      <div class="ex-body">
+        <div class="ex-name">Rear-Foot Elevated Split Squat (RFESS)</div>
+        <div class="ex-note">Back foot elevated on bench. Front foot far enough forward so your shin stays close to vertical at bottom. DBs in hands. Drop straight down — don't lean forward. This is the most important unilateral exercise for soccer.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 8 each</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">3</div>
+      <div class="ex-body">
+        <div class="ex-name">Romanian Deadlift (DB)</div>
+        <div class="ex-note">Same movement as Phase 1, heavier. You should feel your hamstrings working hard. If you can do all 8 reps without feeling any tension in the hamstrings, the weight is too light.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 8</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">4</div>
+      <div class="ex-body">
+        <div class="ex-name">Weighted Hip Thrust</div>
+        <div class="ex-note">Add more load than Phase 1 — use a barbell or heavier DB. Squeeze hard at the top. Pause 1 second at full extension. Glute strength is directly connected to sprint speed and knee health.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 75s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Prehab + Core</div>
+
+    <div class="ex-row">
+      <div class="ex-num">5</div>
+      <div class="ex-body">
+        <div class="ex-name">Copenhagen Plank (Long Lever)</div>
+        <div class="ex-note">Same as before but now your top foot (not knee) rests on the bench. Harder lever arm — more adductor demand. If this is too difficult, stay with the short-lever version.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 25s each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">6</div>
+      <div class="ex-body">
+        <div class="ex-name">Dead Bug</div>
+        <div class="ex-note">Same as Phase 1. Add a 2-second pause at full extension. Back must stay flat. This is about control, not speed.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10 each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 — DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Phase 2 · Days 8 &amp; 11</div>
+        <div class="day-name">Day 2 — Power + Upper</div>
+      </div>
+      <div class="day-focus">~60 min</div>
+    </div>
+
+    <div class="block-label">Power Block — Highest intent. Full recovery.</div>
+
+    <div class="ex-row">
+      <div class="ex-num">1</div>
+      <div class="ex-body">
+        <div class="ex-name">Box Jump — Max Effort</div>
+        <div class="ex-note">Load aggressively, explode up. Land softly. Step down between reps — do not jump down. Every rep should feel like your maximum effort. If you're fatigued, the set is done.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 × 4</div>
+          <div class="param">Full recovery 2 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">2</div>
+      <div class="ex-body">
+        <div class="ex-name">Med Ball Rotational Throw (Wall)</div>
+        <div class="ex-note">Stand side-on to a concrete or brick wall, 3–4 feet away. Load through your back hip, rotate from your hips (not just arms), and throw hard at the wall. Catch and repeat. This is explosive hip rotation — direct soccer carryover for shooting and turning.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 6 each side</div>
+          <div class="param">Rest 60s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Upper Strength</div>
+
+    <div class="ex-row">
+      <div class="ex-num">3</div>
+      <div class="ex-body">
+        <div class="ex-name">DB Bench Press or Incline DB Press</div>
+        <div class="ex-note">Add 5–10 lbs compared to Phase 1. Should feel harder than before. Controlled descent (2 seconds down), explosive press up.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 × 8</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">4</div>
+      <div class="ex-body">
+        <div class="ex-name">Pull-Up or Lat Pulldown</div>
+        <div class="ex-note">Pull-up: dead hang start, pull until chin clears bar, lower fully. Lat pulldown: pull bar to upper chest, control the return. Either works — choose based on ability. Add weight to pull-up with a belt if bodyweight is easy.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 8</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">5</div>
+      <div class="ex-body">
+        <div class="ex-name">DB Military Press</div>
+        <div class="ex-note">Seated or standing. Press DBs directly overhead — do not flare elbows forward. Lock out fully at top. Controlled descent. Core stays braced throughout.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 10</div>
+          <div class="param">RPE 7</div>
+          <div class="param">Rest 75s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Core</div>
+
+    <div class="ex-row">
+      <div class="ex-num">6</div>
+      <div class="ex-body">
+        <div class="ex-name">RKC Plank</div>
+        <div class="ex-note">Standard plank position. Now actively try to: pull elbows toward your toes, squeeze your quads, squeeze your glutes, brace your core as hard as possible. Tense your entire body. This is a 20-second max-effort hold — not passive.</div>
+        <div class="ex-params">
+          <div class="param param-main">3 × 20s</div>
+          <div class="param">Rest 60s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 — DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Phase 2 · Days 9 &amp; 12</div>
+        <div class="day-name">Day 3 — Speed + Conditioning</div>
+      </div>
+      <div class="day-focus">~55 min</div>
+    </div>
+
+    <div class="block-label">Sprint Block — Full recovery between every rep</div>
+
+    <div class="ex-row">
+      <div class="ex-num">1</div>
+      <div class="ex-body">
+        <div class="ex-name">10-Yard Sprint</div>
+        <div class="ex-note">Same as Phase 1 but push harder. If you timed yourself in Phase 1, try to beat it. Max intent on every rep.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 reps</div>
+          <div class="param">Walk back recovery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">2</div>
+      <div class="ex-body">
+        <div class="ex-name">20-Yard Sprint</div>
+        <div class="ex-note">Acceleration phase building into top-end speed. Stay relaxed in your upper body — hands, face, jaw all loose. Speed comes from relaxation, not tension.</div>
+        <div class="ex-params">
+          <div class="param param-main">4 reps</div>
+          <div class="param">Walk back recovery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">3</div>
+      <div class="ex-body">
+        <div class="ex-name">40-Yard Sprint</div>
+        <div class="ex-note">Max-velocity exposure. Let your stride fully open. Two reps only — these are high quality, high nervous system demand. Full 3-minute recovery between each.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 reps</div>
+          <div class="param">Full 3 min recovery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Prehab — 2 rounds</div>
+
+    <div class="ex-row">
+      <div class="ex-num">4</div>
+      <div class="ex-body">
+        <div class="ex-name">Nordic Hamstring Curl</div>
+        <div class="ex-note">Add one rep from Phase 1. Still focus on the lowering phase — 4 seconds down. If this is getting easier, slow the lowering phase further or reduce assistance from your hands.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 6</div>
+          <div class="param">4s lowering</div>
+          <div class="param">Rest 90s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-row">
+      <div class="ex-num">5</div>
+      <div class="ex-body">
+        <div class="ex-name">Single-Leg RDL (Bodyweight)</div>
+        <div class="ex-note">Stand on one foot. Hinge forward — same hip hinge as your RDL — reaching opposite hand toward the floor. Other leg extends behind you. Hip stays square to the floor. Stand back up. Balance + posterior chain together.</div>
+        <div class="ex-params">
+          <div class="param param-main">2 × 10 each</div>
+          <div class="param">Rest 45s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-label">Conditioning</div>
+    <div class="cond-block">
+      <div class="cond-label">Aerobic Intervals — Increased Density</div>
+      <div class="cond-row">4 × 200m @ 80% effort</div>
+      <div class="cond-detail">90-second rest between reps. Pace should feel hard but sustainable — you should be breathing heavily, not sprinting. Keep pace consistent across all 4 reps.<br><br><strong>No track?</strong> Sub with 30s hard / 30s easy repeated 8 times (on the field or in gym on a bike/rower).</div>
+    </div>
+  </div>
+
+  <!-- WEEK-BY-WEEK PROGRESSION -->
+  <div class="section">
+    <div class="section-label">At a Glance</div>
+    <div class="section-title">4-Week progression</div>
+    <table class="prog-table">
+      <thead>
+        <tr><th>Week</th><th>Phase</th><th>Key Directive</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Week 1</td><td>Foundation</td><td>Learn all movements. Stay at RPE 6. Perfect form is the goal — not heavy weight.</td></tr>
+        <tr><td>Week 2</td><td>Foundation</td><td>Same exercises. Add 5–10 lbs if RPE felt low. Sprint quality over sprint quantity.</td></tr>
+        <tr><td>Week 3</td><td>Development</td><td>New program card. Increase intensity. Should feel meaningfully harder than Week 2.</td></tr>
+        <tr><td>Week 4</td><td>Development</td><td>Add load again where RPE allows. You've built 3 weeks of base — push now.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- KEY RULES -->
+  <div class="section">
+    <div class="section-label">Non-Negotiables</div>
+    <div class="section-title">Key rules</div>
+    <ul class="rules-list">
+      <li><span class="rule-icon">⚡</span><span class="rule-text"><strong>Sprint before lifting, always.</strong> Speed work requires a fresh nervous system. Never put conditioning before sprints.</span></li>
+      <li><span class="rule-icon">💤</span><span class="rule-text"><strong>Sleep is part of the program.</strong> You don't adapt in the gym — you adapt during sleep. 8–9 hours is the training dose for a HS athlete.</span></li>
+      <li><span class="rule-icon">🍽️</span><span class="rule-text"><strong>Eat around your sessions.</strong> Something with carbs and protein 1–2 hours before. Protein + carbs within 30–60 minutes after. Fuel the work.</span></li>
+      <li><span class="rule-icon">📈</span><span class="rule-text"><strong>Progress is the point.</strong> If a session felt easy, add a small amount of weight next time. If it felt impossible, reduce slightly. Progress should feel like a slow, consistent climb.</span></li>
+      <li><span class="rule-icon">🚨</span><span class="rule-text"><strong>Pain ≠ soreness.</strong> Muscle soreness is normal and expected. Sharp joint pain, pain that worsens through a set, or pain in the same spot multiple sessions in a row means stop and get it checked.</span></li>
+      <li><span class="rule-icon">❌</span><span class="rule-text"><strong>Don't add extra work.</strong> This program is designed for a specific training dose. Adding extra days or sessions doesn't help — it slows your recovery and limits your progress.</span></li>
+    </ul>
+  </div>
+
+  <!-- CTA — NEXT STEP -->
+  <div class="cta-block">
+    <div class="cta-badge">Next Step</div>
+    <div class="cta-title">Ready for in-season?</div>
+    <div class="cta-body">This program gets you ready to train. The in-season program keeps you fast, powerful, and healthy when it actually counts — during the season. Speed + power maintenance, strength work, and injury prevention built for 2-game weeks.<br><br>DM <strong>@performance.bacon</strong> and say <strong>"INSEASON"</strong> to get access.</div>
+    <a class="btn btn-primary" href="https://ig.me/m/performance.bacon" target="_blank" rel="noopener noreferrer">DM @performance.bacon &rarr;</a>
+    <div class="cta-note">Or DM "HELP" for a fully customized program built around your position and your schedule</div>
+  </div>
+
+</div><!-- /wrap -->
+
+<div class="footer">
+  Performance Bacon S&C &copy; 2026<br>
+  For training use only — not medical advice. If you experience pain that isn't normal muscle soreness, stop training and consult a medical professional.
+</div>
+
+</body>
+</html>
